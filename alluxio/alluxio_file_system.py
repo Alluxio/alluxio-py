@@ -207,6 +207,18 @@ class AlluxioFileSystem:
             etcd_refresh_workers_interval=etcd_refresh_workers_interval,
         )
 
+    def close(self):
+        """Closes the underlying HTTP session and its connection adapters."""
+        if self.session is not None:
+            self.session.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        self.close()
+        return False
+
     def listdir(self, path):
         """
         Lists the directory.
